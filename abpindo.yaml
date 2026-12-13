@@ -2,10 +2,10 @@
 # OpenClash AdBlock: https://github.com/hillz2/openclash_adblock
 
 payload:
-  - DOMAIN-SUFFIX,# Version: 202612111139
+  - DOMAIN-SUFFIX,# Version: 202612130044
   - DOMAIN-SUFFIX,# Title: ABPindo (hosts)
   - DOMAIN-SUFFIX,# Description: ABPindo hosts file — blocks ad domains for Indonesian and Malaysian sites.
-  - DOMAIN-SUFFIX,# Last modified: 11 Dec 2026 11:39 UTC
+  - DOMAIN-SUFFIX,# Last modified: 13 Dec 2026 00:44 UTC
   - DOMAIN-SUFFIX,# Expires: 4 days (update frequency)
   - DOMAIN-SUFFIX,# Homepage: https://github.com/ABPindo/indonesianadblockrules/
   - DOMAIN-SUFFIX,# License: https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/master/LICENSE
@@ -125,6 +125,8 @@ payload:
   - DOMAIN-SUFFIX,atgroup-link.id
   - DOMAIN-SUFFIX,bergurukecina.fun
   - DOMAIN-SUFFIX,c-stat.eu
+  - DOMAIN-SUFFIX,cdn.warna-cloudinary.org
+  - DOMAIN-SUFFIX,cdn.warnamedia.club
   - DOMAIN-SUFFIX,cdnfgo.xyz
   - DOMAIN-SUFFIX,code.global.giraff.io
   - DOMAIN-SUFFIX,embed.dugout.com
@@ -151,3 +153,4 @@ payload:
   - DOMAIN-SUFFIX,trackingclick.net
   - DOMAIN-SUFFIX,trafficfactory.biz
   - DOMAIN-SUFFIX,vm.ydstinkle.com
+  - DOMAIN-SUFFIX,xg.maidismsnackle.com
