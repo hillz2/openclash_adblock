@@ -12,32 +12,33 @@ jobs:
       - uses: actions/checkout@main
       - name: adblock
         run: |
-          echo "Downloading oisd big block list..."
-          curl -s 'https://big.oisd.nl/domainswild' -o oisd_big_domainswild.txt
-          awk '/^\*\./ && !x {print "# OpenClash AdBlock: https://github.com/hillz2/openclash_adblock \n\npayload:"; x=1} 1' oisd_big_domainswild.txt > oisd_big.yaml
-          sed -i 's/^[*]\./  - DOMAIN-SUFFIX,/g' oisd_big.yaml
-          rm -fr oisd_big.yamle oisd_big_domainswild.txt
-
-          curl -s 'https://big.oisd.nl/' -o ob_passwall.txt
-          grep '||.*\^' ob_passwall.txt | sed 's/||\(.*\)\^/\1/' > oisd_big_passwall.txt
-          rm -fr ob_passwall.txt
-
-          echo "Downloading oisd small block list..."
-          curl -s 'https://small.oisd.nl/domainswild' -o oisd_small_domainswild.txt
-          awk '/^\*\./ && !x {print "# OpenClash AdBlock: https://github.com/hillz2/openclash_adblock \n\npayload:"; x=1} 1' oisd_small_domainswild.txt > oisd_small.yaml
-          sed -i 's/^[*]\./  - DOMAIN-SUFFIX,/g' oisd_small.yaml
-          rm -fr oisd_small.yamle oisd_small_domainswild.txt
-      - name: Build oisd_big.mrs
-        run: |
-          echo "Building oisd_big.mrs..."
+          echo "Downloading mihomo..."
           curl -fsSL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-compatible-v1.19.35.gz
           gzip -df mihomo.gz
           chmod +x mihomo
-          sed -n 's/^  - DOMAIN-SUFFIX,//p' oisd_big.yaml | sed 's/^/+./' > oisd_big_domain.txt
-          test -s oisd_big_domain.txt
-          ./mihomo convert-ruleset domain text oisd_big_domain.txt oisd_big.mrs
+
+          echo "Downloading oisd big block list..."
+          curl -fsSL 'https://big.oisd.nl/domainswild' -o oisd_big_domainswild.txt
+          sed -n 's/\r$//; s/^\*\./+./p' oisd_big_domainswild.txt > oisd_big_domains.txt
+          test -s oisd_big_domains.txt
+          ./mihomo convert-ruleset domain text oisd_big_domains.txt oisd_big.mrs
           test -s oisd_big.mrs
-          rm -f mihomo oisd_big_domain.txt
+
+          curl -fsSL 'https://big.oisd.nl/' -o ob_passwall.txt
+          grep '||.*\^' ob_passwall.txt | sed 's/||\(.*\)\^/\1/' > oisd_big_passwall.txt
+          test -s oisd_big_passwall.txt
+
+          echo "Downloading oisd small block list..."
+          curl -fsSL 'https://small.oisd.nl/domainswild' -o oisd_small_domainswild.txt
+          sed -n 's/\r$//; s/^\*\./+./p' oisd_small_domainswild.txt > oisd_small_domains.txt
+          test -s oisd_small_domains.txt
+          ./mihomo convert-ruleset domain text oisd_small_domains.txt oisd_small.mrs
+          test -s oisd_small.mrs
+
+          rm -f mihomo mihomo.gz ob_passwall.txt \
+            oisd_big_domainswild.txt oisd_big_domains.txt \
+            oisd_small_domainswild.txt oisd_small_domains.txt
+          rm -f oisd_big.yaml oisd_small.yaml
       - uses: stefanzweifel/git-auto-commit-action@v4
         with:
           commit_message: Automatic update

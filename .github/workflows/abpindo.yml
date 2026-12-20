@@ -13,17 +13,24 @@ jobs:
       - name: adblock
         run: |
           echo "Downloading ABPindo list..."
-          curl -o domain.txt https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/refs/heads/master/subscriptions/domain.txt
-          # Add source comments and payload header
-          echo -e "# Source: https://github.com/ABPindo/indonesianadblockrules" > abpindo.yaml
-          echo -e "# OpenClash AdBlock: https://github.com/hillz2/openclash_adblock" >> abpindo.yaml
-          echo -e "\npayload:" >> abpindo.yaml
+          curl -fsSL -o domain.txt https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/refs/heads/master/subscriptions/domain.txt
+          sed -e 's/\r$//' \
+            -e '/^[[:space:]]*#/d' \
+            -e 's/^[[:space:]]*//' \
+            -e 's/[[:space:]]*$//' \
+            -e '/^$/d' \
+            -e 's/^/+./' \
+            domain.txt > abpindo_domains.txt
+          test -s abpindo_domains.txt
 
-          # Process the domain list and add '- DOMAIN-SUFFIX,'
-          while read -r domain; do
-            echo "  - DOMAIN-SUFFIX,${domain}" >> abpindo.yaml
-          done < domain.txt
-          rm -fr domain.txt
+          echo "Building abpindo.mrs..."
+          curl -fsSL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-compatible-v1.19.35.gz
+          gzip -df mihomo.gz
+          chmod +x mihomo
+          ./mihomo convert-ruleset domain text abpindo_domains.txt abpindo.mrs
+          test -s abpindo.mrs
+
+          rm -f domain.txt abpindo_domains.txt mihomo mihomo.gz abpindo.yaml
       - uses: stefanzweifel/git-auto-commit-action@v4
         with:
           commit_message: Automatic update
