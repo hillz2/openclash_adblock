@@ -1,5 +1,9 @@
 name: Download adblock source list
 
+concurrency:
+  group: adblock-commit
+  cancel-in-progress: false
+
 on:
   schedule:
     - cron: 0 */12 * * *
