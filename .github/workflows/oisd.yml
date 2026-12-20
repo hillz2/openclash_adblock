@@ -27,6 +27,17 @@ jobs:
           awk '/^\*\./ && !x {print "# OpenClash AdBlock: https://github.com/hillz2/openclash_adblock \n\npayload:"; x=1} 1' oisd_small_domainswild.txt > oisd_small.yaml
           sed -i 's/^[*]\./  - DOMAIN-SUFFIX,/g' oisd_small.yaml
           rm -fr oisd_small.yamle oisd_small_domainswild.txt
+      - name: Build oisd_big.mrs
+        run: |
+          echo "Building oisd_big.mrs..."
+          curl -fsSL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-compatible-v1.19.35.gz
+          gzip -df mihomo.gz
+          chmod +x mihomo
+          sed -n 's/^  - DOMAIN-SUFFIX,//p' oisd_big.yaml | sed 's/^/+./' > oisd_big_domain.txt
+          test -s oisd_big_domain.txt
+          ./mihomo convert-ruleset domain text oisd_big_domain.txt oisd_big.mrs
+          test -s oisd_big.mrs
+          rm -f mihomo oisd_big_domain.txt
       - uses: stefanzweifel/git-auto-commit-action@v4
         with:
           commit_message: Automatic update

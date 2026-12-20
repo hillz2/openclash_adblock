@@ -36,3 +36,16 @@ Setelah di test dengan situs [Adblock Test](https://d3ward.github.io/toolz/adblo
 ![2022-06-08-213555-1920x986-scrot.png](https://i.ibb.co/HVxLfYz/2024-01-13-185840-1920x973-scrot.png)
 
 Hasil di situs adblock test bisa berbeda beda karena source list diupdate setiap hari.
+
+Untuk mihomo (Clash Meta) dengan rule-provider `behavior: domain`, tersedia `oisd_big.mrs`:
+
+```
+rule-providers:
+  oisd_big:
+    type: http
+    behavior: domain
+    format: mrs
+    path: "./oisd_big.mrs"
+    url: https://raw.githubusercontent.com/hillz2/openclash_adblock/main/oisd_big.mrs
+    interval: 28800 # Update rules every 8 hours
+```
